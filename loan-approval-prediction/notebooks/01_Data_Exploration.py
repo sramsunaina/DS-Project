@@ -1,3 +1,4 @@
+import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
@@ -46,6 +47,22 @@ plt.savefig("/Users/sunainasram/loan-approval-prediction/DS-Project/loan-approva
 
 plt.show()
 
+import numpy as np
+a=data.loc[(data['cibil_score']<400)].value_counts().sum()
+b=data.loc[(data['cibil_score']>400) & (data['cibil_score']<600)].value_counts().sum()
+c=data.loc[(data['cibil_score']>600)].value_counts().sum()
+
+
+z=np.array([a,b,c])
+
+# # # z=np.array([30,40,60])
+labels=["cibil_score less than 400","cibil_score greater than 400 and less than 600","cibil_score greater than 600"]
+
+plt.pie(z,labels=labels,autopct='%1.1f%%')
+plt.savefig("/Users/sunainasram/loan-approval-prediction/DS-Project/loan-approval-prediction/reports/piechart.png")
+
+plt.show()
+
 sns.displot(data['loan_amount'],kind='kde')
 plt.title("Displot")
 plt.savefig("/Users/sunainasram/loan-approval-prediction/DS-Project/loan-approval-prediction/reports/displot.png")
@@ -86,4 +103,4 @@ print(data.isna().sum())
 
 
 
-      
+
