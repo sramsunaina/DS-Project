@@ -5,17 +5,22 @@ import seaborn as sns
 
 
 data=pd.read_csv('/Users/sunainasram/loan-approval-prediction/DS-Project/loan-approval-prediction/data/raw/loan_approval_dataset.csv')
-
+#Gives top 5 rows
 print(data.head())
+#gives 4 sample records
+print(data.sample(4))
+
+#Gives information about data like dtypes, columns, non-null values
 print(data.info())
+#gives summary statistics
 print(data.describe())
 
+#removed leading and trailing whitespace
 data.columns=data.columns.str.strip()
 corr_matrix = data.corr(numeric_only=True)
 print(corr_matrix)
 print(data['loan_status'].value_counts())
 print(data['loan_status'].value_counts(normalize=True))
-print(data.sample(4))
 print(data.describe(include=object))
 
 data.loc[3812]
@@ -61,6 +66,20 @@ labels=["cibil_score less than 400","cibil_score greater than 400 and less than 
 plt.pie(z,labels=labels,autopct='%1.1f%%')
 plt.savefig("/Users/sunainasram/loan-approval-prediction/DS-Project/loan-approval-prediction/reports/piechart.png")
 
+plt.show()
+
+filtered_data=data.loc[(data['loan_status']=='Approved') & (data['cibil_score']<500)]
+plt.figure(figsize=(8, 5))
+sns.barplot(
+    data=data, 
+    x='loan_status',        # Categorical (Yes/No)
+    y='cibil_score',   # Numeric          
+)
+
+plt.title('Bar chart')
+plt.xlabel('loan status')
+plt.ylabel('cibil score')
+plt.tight_layout()
 plt.show()
 
 sns.displot(data['loan_amount'],kind='kde')

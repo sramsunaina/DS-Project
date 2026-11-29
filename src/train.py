@@ -14,11 +14,9 @@ from sklearn.metrics import confusion_matrix,ConfusionMatrixDisplay
 from sklearn.tree import DecisionTreeClassifier,plot_tree
 import matplotlib.pyplot as plt
 from sklearn.cluster import KMeans
-
-
 import os
 
-#from src.data_preprocessing import load_data, preprocess_data
+
 # Load processed dataset
 df = pd.read_csv("/Users/sunainasram/loan-approval-prediction/DS-Project/loan-approval-prediction/data/processed/cleaned_data.csv")
 
@@ -32,18 +30,16 @@ scaler = StandardScaler()
 X_train_scaled = scaler.fit_transform(X_train)
 X_test_scaled = scaler.transform(X_test)
 
-# X_train_scaled = scaler.fit_transform(X_train)
-# X_test_scaled = scaler.transform(X_test)
 
-
+#Build and run the model
 clf=LogisticRegression(max_iter=10000, random_state=30)
 clf.fit(X_train_scaled,y_train)
 
 
-# # Evaluate model
+# Evaluate model
 y_pred = clf.predict(X_test_scaled)
-
 accuracy=accuracy_score(y_test,y_pred)
+
 print("*************************Logistic Regression*********************************************")
 
 print("Logistic regression Accuracy is:",accuracy)
@@ -117,57 +113,3 @@ os.makedirs("models", exist_ok=True)
 joblib.dump(rf, "models/loan_model_rf.pkl")
 
 print("Random forest Model training completed!")
-
-# #clustering
-# inertia = []
-# k_range = range(1, 11)
-
-# for k in k_range:
-#   km = KMeans(n_clusters=k, init='k-means++', random_state=42)
-#   km.fit(X_train_scaled)
-#   inertia.append(km.inertia_)
-
-# plt.figure(figsize=(7, 4))
-# plt.plot(k_range, inertia, marker='o')
-# plt.title('Elbow Method for Optimal k')
-# plt.xlabel('Number of Clusters (k)')
-# plt.ylabel('Inertia')
-# plt.xticks(k_range)
-# plt.show()
-
-# cluster_df = pd.DataFrame(
-#     X_train_scaled,
-#     columns=X.columns
-# )
-
-# cluster_df['Cluster'] = km.labels_
-
-# print(cluster_df)
-# cluster_summary = cluster_df.groupby('Cluster').mean()
-
-# print(cluster_summary)
-
-# import matplotlib.pyplot as plt
-# import seaborn as sns
-
-# plt.figure(figsize=(10, 5))
-
-# sns.countplot(data=cluster_df, x='Cluster', hue='Cluster', palette='viridis', legend=False)
-
-# plt.title('Number of Applicants in Each Cluster')
-# plt.xlabel('Cluster')
-# plt.ylabel('Number of Applicants')
-
-# plt.show()
-
-# # Convert scaled feature averages back to original values
-
-# cluster_means = cluster_df.groupby('Cluster').mean()
-
-# original_means = pd.DataFrame(
-#     scaler.inverse_transform(cluster_means),
-#     columns=X.columns,
-#     index=cluster_means.index
-# )
-
-# original_means.to_csv("/Users/sunainasram/Downloads/DS-Project-1/loan-approval-prediction/reports/clusters.csv")
