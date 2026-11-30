@@ -2,18 +2,27 @@ import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
+from pathlib import Path
+import os
 
+file_path = os.path.join("loan-approval-prediction","data", "raw", "loan_approval_dataset.csv")
 
-data=pd.read_csv('/Users/sunainasram/loan-approval-prediction/DS-Project/loan-approval-prediction/data/raw/loan_approval_dataset.csv')
+data = pd.read_csv(file_path)
+print("Data Loaded Successfully")
+
 #Gives top 5 rows
 print(data.head())
 #gives 4 sample records
 print(data.sample(4))
-
 #Gives information about data like dtypes, columns, non-null values
 print(data.info())
+
+
 #gives summary statistics
 print(data.describe())
+print(data.isnull().sum())
+print(data.isna().sum())
+
 
 #removed leading and trailing whitespace
 data.columns=data.columns.str.strip()
@@ -34,89 +43,73 @@ data['loan_status']=data['loan_status'].str.strip()
 print(data['loan_status'])
 print(data.loc[(data['loan_status']=='Approved') & (data['cibil_score']<500)])
 
-plt.scatter(data['income_annum'],data['bank_asset_value'])
+
+# #Building scatter plot
+fig, ax = plt.subplots(figsize=(6,4))
+ax = sns.scatterplot(data=data, x=data["income_annum"], y=data['bank_asset_value'])
+ax.ticklabel_format(style="plain", axis="both", useOffset=False)
 plt.title("Scatter plot between income annual and bank asset value")
-plt.savefig("/Users/sunainasram/loan-approval-prediction/DS-Project/loan-approval-prediction/reports/scatterplot.png")
+plt.savefig("/Users/sunainasram/Downloads/DS-Project-1/loan-approval-prediction/reports/scatter_plot.png")
 plt.show()
 
-sns.pairplot(data)
-plt.title("PAIRPLOT")
-plt.savefig("/Users/sunainasram/loan-approval-prediction/DS-Project/loan-approval-prediction/reports/pairplot.png")
 
+#Building pairplot
+pair_plot=sns.pairplot(data)
+pair_plot.figure.suptitle("Pair Plot")
+# Loop through to remove 1e7 scientific notation
+for ax in pair_plot.axes.flat:
+    ax.ticklabel_format(style='plain', axis='both')
+    ax.grid(True, linestyle='--', alpha=0.6)
+plt.tight_layout()
+plt.savefig("/Users/sunainasram/Downloads/DS-Project-1/loan-approval-prediction/reports/pairplot.png")
 plt.show()
 
+#Building Histogram
 plt.hist(data['loan_status'])
 plt.title("Histogram of loan status")
-plt.savefig("/Users/sunainasram/loan-approval-prediction/DS-Project/loan-approval-prediction/reports/histogram.png")
-
+plt.savefig("/Users/sunainasram/Downloads/DS-Project-1/loan-approval-prediction/reports/histogram_loan_status.png")
 plt.show()
 
 a=data.loc[(data['cibil_score']<400)].value_counts().sum()
 b=data.loc[(data['cibil_score']>400) & (data['cibil_score']<600)].value_counts().sum()
 c=data.loc[(data['cibil_score']>600)].value_counts().sum()
 
-
+#Piechart
 z=np.array([a,b,c])
-
-# # # z=np.array([30,40,60])
-labels=["cibil_score less than 400","cibil_score greater than 400 and less than 600","cibil_score greater than 600"]
-
+labels=["cibil_score <400","cibil_score >400 and <600","cibil_score > 600"]
 plt.pie(z,labels=labels,autopct='%1.1f%%')
-plt.savefig("/Users/sunainasram/loan-approval-prediction/DS-Project/loan-approval-prediction/reports/piechart.png")
-
+plt.title("Piechart for cibil scores")
+plt.savefig("/Users/sunainasram/Downloads/DS-Project-1/loan-approval-prediction/reports/piechart.png")
 plt.show()
 
-filtered_data=data.loc[(data['loan_status']=='Approved') & (data['cibil_score']<500)]
-plt.figure(figsize=(8, 5))
-sns.barplot(
-    data=data, 
-    x='loan_status',        # Categorical (Yes/No)
-    y='cibil_score',   # Numeric          
-)
-
-plt.title('Bar chart')
-plt.xlabel('loan status')
-plt.ylabel('cibil score')
-plt.tight_layout()
-plt.show()
-
+#Building displot
 sns.displot(data['loan_amount'],kind='kde')
 plt.title("Displot")
-plt.savefig("/Users/sunainasram/loan-approval-prediction/DS-Project/loan-approval-prediction/reports/displot.png")
-
+plt.savefig("/Users/sunainasram/Downloads/DS-Project-1/loan-approval-prediction/reports/displot.png")
 plt.show()
 
-
+#Building histogram
 sns.histplot(x=data['bank_asset_value'])
 plt.title("Hist plot bank asset value")
-plt.savefig("/Users/sunainasram/loan-approval-prediction/DS-Project/loan-approval-prediction/reports/histplot.png")
-
+plt.savefig("/Users/sunainasram/Downloads/DS-Project-1/loan-approval-prediction/reports/bank_asset_value_histogram.png")
 plt.show()
 
-sns.boxplot(data['loan_amount'])
+#Building boxplot
+ax=sns.boxplot(data['loan_amount'])
 plt.title("Boxplot of loan amount")
+ax.ticklabel_format(style="plain", axis="y")
 plt.savefig("/Users/sunainasram/Downloads/DS-Project-1/loan-approval-prediction/reports/loan_amount_boxplot.png")
-
 plt.show()
 
-sns.boxplot(data['income_annum'])
+#Boxplot
+ax1=sns.boxplot(data['income_annum'])
 plt.title("Boxplot of annual income")
+ax1.ticklabel_format(style="plain", axis="y")
 plt.savefig("/Users/sunainasram/Downloads/DS-Project-1/loan-approval-prediction/reports/annual_income_boxplot.png")
-
 plt.show()
 
+#Boxplot
 sns.boxplot(x=data['cibil_score'])
 plt.title("Boxplot of cibil score")
-
 plt.savefig("/Users/sunainasram/Downloads/DS-Project-1/loan-approval-prediction/reports/cibil_score_boxplot.png")
-
 plt.show()
-
-
-
-print(data.isnull().sum())
-print(data.isna().sum())
-
-
-
-

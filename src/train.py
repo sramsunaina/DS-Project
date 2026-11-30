@@ -15,12 +15,16 @@ from sklearn.tree import DecisionTreeClassifier,plot_tree
 import matplotlib.pyplot as plt
 from sklearn.cluster import KMeans
 import os
+from pathlib import Path
 
+
+file_path=os.path.join("loan-approval-prediction","data", "processed", "cleaned_data.csv")
 
 # Load processed dataset
-df = pd.read_csv("/Users/sunainasram/loan-approval-prediction/DS-Project/loan-approval-prediction/data/processed/cleaned_data.csv")
+df=pd.read_csv(file_path)
+print("Cleaned Data Loaded Successfully")
 
-# Separate features and target
+#Separate features and target
 X=df.drop(columns=['loan_status'])
 y = df["loan_status"]
 
@@ -34,7 +38,6 @@ X_test_scaled = scaler.transform(X_test)
 #Build and run the model
 clf=LogisticRegression(max_iter=10000, random_state=30)
 clf.fit(X_train_scaled,y_train)
-
 
 # Evaluate model
 y_pred = clf.predict(X_test_scaled)
@@ -51,13 +54,11 @@ with open("/Users/sunainasram/Downloads/DS-Project-1/loan-approval-prediction/re
     
 # Save model
 os.makedirs("models", exist_ok=True)
-
 joblib.dump(clf, "models/loan_model_lr.pkl")
-
 print("Logistic regression Model training completed!")
 
-print("***********************Decision Tree***********************************************")
 
+print("***********************Decision Tree***********************************************")
 clf_decision = DecisionTreeClassifier(criterion="gini", max_depth=3, random_state=42)
 clf_decision.fit(X_train, y_train)
 y_pred=clf_decision.predict(X_test)
@@ -66,7 +67,6 @@ print(f"Decision tree Accuracy: {accuracy_score(y_test, y_pred)}")
 y_pred = clf_decision.predict(X_test)
 cm = confusion_matrix(y_test, y_pred)
 print("decision tree Confusion Matrix:\n", cm)
-
 
 with open("/Users/sunainasram/Downloads/DS-Project-1/loan-approval-prediction/reports/classification_decision_tree.txt",'w') as f:
     f.write(str(cm))
@@ -88,12 +88,10 @@ plt.show()
 
 # Save model
 os.makedirs("models", exist_ok=True)
-
 joblib.dump(clf_decision, "models/loan_model_dt.pkl")
-
 print("Decision tree Model training completed!")
-print("******************************Random Forest****************************************")
 
+print("******************************Random Forest****************************************")
 
 #Initialize and train the Random Forest
 rf = RandomForestClassifier(
@@ -114,13 +112,10 @@ print(f"Test Accuracy:  {test_acc:.4f}")
 y_pred = rf.predict(X_test)
 print("\nClassification Report:\n", classification_report(y_test, y_pred))
 
-
 with open("/Users/sunainasram/Downloads/DS-Project-1/loan-approval-prediction/reports/classification_random_forest.txt",'w') as f:
     f.write(classification_report(y_test, y_pred))
 
 # Save model
 os.makedirs("models", exist_ok=True)
-
 joblib.dump(rf, "models/loan_model_rf.pkl")
-
 print("Random forest Model training completed!")

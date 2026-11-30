@@ -22,7 +22,6 @@ sample_data = pd.DataFrame([{
 prediction = model.predict(sample_data)
 
 print("Loan Approval Prediction:", prediction[0])
-
 print("******Decision Tree******")
 model = joblib.load("models/loan_model_dt.pkl")
 
