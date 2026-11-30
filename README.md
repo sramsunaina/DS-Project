@@ -3,7 +3,7 @@
 ## Project Overview
 This project explores loan approval data and uses machine learning to predict loan approval.
 
-# Objectives
+## Objectives
 - Perform Exploratory Data Analysis (EDA)
 - Clean and preprocess the dataset
 - Perform feature encoding
