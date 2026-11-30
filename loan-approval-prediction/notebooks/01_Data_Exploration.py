@@ -39,7 +39,6 @@ plt.title("Scatter plot between income annual and bank asset value")
 plt.savefig("/Users/sunainasram/loan-approval-prediction/DS-Project/loan-approval-prediction/reports/scatterplot.png")
 plt.show()
 
-
 sns.pairplot(data)
 plt.title("PAIRPLOT")
 plt.savefig("/Users/sunainasram/loan-approval-prediction/DS-Project/loan-approval-prediction/reports/pairplot.png")
@@ -52,7 +51,6 @@ plt.savefig("/Users/sunainasram/loan-approval-prediction/DS-Project/loan-approva
 
 plt.show()
 
-import numpy as np
 a=data.loc[(data['cibil_score']<400)].value_counts().sum()
 b=data.loc[(data['cibil_score']>400) & (data['cibil_score']<600)].value_counts().sum()
 c=data.loc[(data['cibil_score']>600)].value_counts().sum()
@@ -97,21 +95,20 @@ plt.show()
 
 sns.boxplot(data['loan_amount'])
 plt.title("Boxplot of loan amount")
-plt.savefig("/Users/sunainasram/loan-approval-prediction/DS-Project/loan-approval-prediction/reports/boxplot.png")
+plt.savefig("/Users/sunainasram/loan-approval-prediction/DS-Project/loan-approval-prediction/reports/boxplot_loan_amount.png")
 
 plt.show()
 
 sns.boxplot(data['income_annum'])
 plt.title("Boxplot of annual income")
-
-plt.savefig("/Users/sunainasram/loan-approval-prediction/DS-Project/loan-approval-prediction/reports/boxplot.png")
+plt.savefig("/Users/sunainasram/loan-approval-prediction/DS-Project/loan-approval-prediction/reports/boxplot_annual_income.png")
 
 plt.show()
 
 sns.boxplot(x=data['cibil_score'])
 plt.title("Boxplot of cibil score")
 
-plt.savefig("/Users/sunainasram/loan-approval-prediction/DS-Project/loan-approval-prediction/reports/boxplot.png")
+plt.savefig("/Users/sunainasram/loan-approval-prediction/DS-Project/loan-approval-prediction/reports/boxplot_cibil_score.png")
 
 plt.show()
 

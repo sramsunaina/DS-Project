@@ -46,6 +46,9 @@ print("Logistic regression Accuracy is:",accuracy)
 print("logistic regression Classification Report:")
 print(classification_report(y_test, y_pred))
 
+with open("/Users/sunainasram/Downloads/DS-Project-1/loan-approval-prediction/reports/classification_logistic.txt",'w') as f:
+    f.write(classification_report(y_test, y_pred))
+    
 # Save model
 os.makedirs("models", exist_ok=True)
 
@@ -63,6 +66,11 @@ print(f"Decision tree Accuracy: {accuracy_score(y_test, y_pred)}")
 y_pred = clf_decision.predict(X_test)
 cm = confusion_matrix(y_test, y_pred)
 print("decision tree Confusion Matrix:\n", cm)
+
+
+with open("/Users/sunainasram/Downloads/DS-Project-1/loan-approval-prediction/reports/classification_decision_tree.txt",'w') as f:
+    f.write(str(cm))
+
 plt.figure(figsize=(18, 15))
 plot_tree(
     clf_decision,
@@ -106,6 +114,9 @@ print(f"Test Accuracy:  {test_acc:.4f}")
 y_pred = rf.predict(X_test)
 print("\nClassification Report:\n", classification_report(y_test, y_pred))
 
+
+with open("/Users/sunainasram/Downloads/DS-Project-1/loan-approval-prediction/reports/classification_random_forest.txt",'w') as f:
+    f.write(classification_report(y_test, y_pred))
 
 # Save model
 os.makedirs("models", exist_ok=True)
