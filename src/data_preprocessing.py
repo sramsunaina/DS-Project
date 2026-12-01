@@ -4,9 +4,10 @@ from sklearn.preprocessing import StandardScaler
 from sklearn.preprocessing import LabelEncoder
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score
+import os
 
+file_path = os.path.join("loan-approval-prediction","data", "raw", "loan_approval_dataset.csv")
 
-file_path = "/Users/sunainasram/loan-approval-prediction/DS-Project/loan-approval-prediction/data/raw/loan_approval_dataset.csv"
 
 def load_data(file_path):
     data=pd.read_csv(file_path)
@@ -27,7 +28,7 @@ def preprocess(data):
 
     # Save the DataFrame to CSV (use data.to_csv, not pd.to_csv)
     data.to_csv(
-        '/Users/sunainasram/Downloads/DS-Project/loan-approval-prediction/data/processed/cleaned_data.csv',
+        './loan-approval-prediction/data/processed/cleaned_data.csv',
         index=False,
     )
 
@@ -37,11 +38,13 @@ def preprocess(data):
 
 
 if __name__ == "__main__":
-    data = load_data("/Users/sunainasram/loan-approval-prediction/DS-Project/loan-approval-prediction/data/raw/loan_approval_dataset.csv")
+   # data = load_data("/Users/sunainasram/loan-approval-prediction/DS-Project/loan-approval-prediction/data/raw/loan_approval_dataset.csv")
+    data = load_data(os.path.join("loan-approval-prediction","data", "raw", "loan_approval_dataset.csv"))
+
     cleaned_data = preprocess(data)
 
     cleaned_data.to_csv(
-        "/Users/sunainasram/loan-approval-prediction/DS-Project/loan-approval-prediction/data/processed/cleaned_data.csv",
+        "./loan-approval-prediction/data/processed/cleaned_data.csv",
         index=False
     )
 

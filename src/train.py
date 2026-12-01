@@ -49,7 +49,9 @@ print("Logistic regression Accuracy is:",accuracy)
 print("logistic regression Classification Report:")
 print(classification_report(y_test, y_pred))
 
-with open("/Users/sunainasram/Downloads/DS-Project-1/loan-approval-prediction/reports/classification_logistic.txt",'w') as f:
+file_path_to_save_reports=os.path.join("loan-approval-prediction","reports","classification_logistic.txt")
+
+with open(file_path_to_save_reports,'w') as f:
     f.write(classification_report(y_test, y_pred))
     
 # Save model
@@ -61,15 +63,18 @@ print("Logistic regression Model training completed!")
 print("***********************Decision Tree***********************************************")
 clf_decision = DecisionTreeClassifier(criterion="gini", max_depth=3, random_state=42)
 clf_decision.fit(X_train, y_train)
-y_pred=clf_decision.predict(X_test)
-print(f"Decision tree Accuracy: {accuracy_score(y_test, y_pred)}")
+y_pred_dt=clf_decision.predict(X_test)
+print(f"Decision tree Accuracy: {accuracy_score(y_test, y_pred_dt)}")
 
 y_pred = clf_decision.predict(X_test)
-cm = confusion_matrix(y_test, y_pred)
+cm = confusion_matrix(y_test, y_pred_dt)
 print("decision tree Confusion Matrix:\n", cm)
 
-with open("/Users/sunainasram/Downloads/DS-Project-1/loan-approval-prediction/reports/classification_decision_tree.txt",'w') as f:
-    f.write(str(cm))
+
+file_path_to_save_reports_dt=os.path.join("loan-approval-prediction","reports","Classification_Decision_tree.txt")
+
+with open(file_path_to_save_reports_dt,'w') as f:
+    f.write(classification_report(y_test, y_pred_dt))
 
 plt.figure(figsize=(18, 15))
 plot_tree(
@@ -83,7 +88,10 @@ plot_tree(
     fontsize=10,
 )
 plt.title('Decision Tree Visualization')
-plt.savefig("/Users/sunainasram/Downloads/DS-Project-1/loan-approval-prediction/reports/Decision.png")
+file_path_to_save_reports_decision=os.path.join("loan-approval-prediction","reports","Decision tree.png")
+
+
+plt.savefig(file_path_to_save_reports_decision)
 plt.show()
 
 # Save model
@@ -109,11 +117,13 @@ print(f"Train Accuracy: {train_acc:.4f}")
 print(f"Test Accuracy:  {test_acc:.4f}")
 
 # 4. Optional: Detailed precision, recall, and F1-score
-y_pred = rf.predict(X_test)
-print("\nClassification Report:\n", classification_report(y_test, y_pred))
+y_pred_rf = rf.predict(X_test)
+print("\nClassification Report:\n", classification_report(y_test, y_pred_rf))
 
-with open("/Users/sunainasram/Downloads/DS-Project-1/loan-approval-prediction/reports/classification_random_forest.txt",'w') as f:
-    f.write(classification_report(y_test, y_pred))
+file_path_to_save_reports_rf=os.path.join("loan-approval-prediction","reports","Classification_random_forest")
+
+with open(file_path_to_save_reports_rf,'w') as f:
+    f.write(classification_report(y_test, y_pred_rf))
 
 # Save model
 os.makedirs("models", exist_ok=True)
